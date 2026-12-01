@@ -193,16 +193,17 @@ void INTR_STEP(void){
 
 void INTR_HOME(void){
 
+	if (state != RUN || pos_dir != 0) return;
+
 	screw_step = -BACK_MARGIN * MM_TO_STEP;
 
-	if (state != RUN) return;
 	DRV8825_Stop();
 	MOVE_Stepper(BACK_MARGIN);
 }
 
 void INTR_END(void){
 
-	if (state != RUN) return;
+	if (state != RUN || pos_dir != 1) return;
 	DRV8825_Stop();
 	MOVE_Stepper(-BACK_MARGIN);
 

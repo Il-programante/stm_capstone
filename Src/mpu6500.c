@@ -31,26 +31,6 @@ static uint8_t tracking = 0;
 
 static float gyro_z_offset = 0;
 
-void MPU6500_Init(I2C_HandleTypeDef *hi2c_ext)
-{
-
-	hi2c = hi2c_ext;
-
-    uint8_t data;
-
-    data = 0b00000001; // CLKSEL = 1 -> reloj pll
-    HAL_I2C_Mem_Write(hi2c, MPU6500_ADDR, REG_PWR_MGMT_1, 1, &data, 1, 100);
-
-    data = 0b00000101; // DLPF_CFG = 5 -> banda 10Hz, Fs = 1kHz
-    HAL_I2C_Mem_Write(hi2c, MPU6500_ADDR, REG_CONFIG, 1, &data, 1, 100);
-
-    data = 0b00001001; // SMPLRT_DIV = 9 -> 1kHz/(1+9) = 100Hz
-    HAL_I2C_Mem_Write(hi2c, MPU6500_ADDR, REG_SMPLRT_DIV, 1, &data, 1, 100);
-
-    data = 0b00000000; // FS_SEL = 0 -> 250 - FCHOICE_B = 00 -> DLPF activo
-    HAL_I2C_Mem_Write(hi2c, MPU6500_ADDR, REG_GYRO_CONFIG, 1, &data, 1, 100);
-}
-
 void MPU6500_CalibrateGyroZ()
 {
     float sum = 0.0f;
@@ -71,6 +51,28 @@ void MPU6500_CalibrateGyroZ()
     }
 
     gyro_z_offset = sum / CAL_SAMPLES;
+}
+
+void MPU6500_Init(I2C_HandleTypeDef *hi2c_ext)
+{
+
+	hi2c = hi2c_ext;
+
+    uint8_t data;
+
+    data = 0b00000001; // CLKSEL = 1 -> reloj pll
+    HAL_I2C_Mem_Write(hi2c, MPU6500_ADDR, REG_PWR_MGMT_1, 1, &data, 1, 100);
+
+    data = 0b00000101; // DLPF_CFG = 5 -> banda 10Hz, Fs = 1kHz
+    HAL_I2C_Mem_Write(hi2c, MPU6500_ADDR, REG_CONFIG, 1, &data, 1, 100);
+
+    data = 0b00001001; // SMPLRT_DIV = 9 -> 1kHz/(1+9) = 100Hz
+    HAL_I2C_Mem_Write(hi2c, MPU6500_ADDR, REG_SMPLRT_DIV, 1, &data, 1, 100);
+
+    data = 0b00000000; // FS_SEL = 0 -> 250 - FCHOICE_B = 00 -> DLPF activo
+    HAL_I2C_Mem_Write(hi2c, MPU6500_ADDR, REG_GYRO_CONFIG, 1, &data, 1, 100);
+
+    MPU6500_CalibrateGyroZ();
 }
 
 float MPU6500_ReadGyroZ(float dt){

@@ -5,9 +5,6 @@
  *      Author: icamu
  */
 
-// TODO
-// 1. Tunear valores
-
 // Includes
 
 #include "mpu6500.h"
@@ -123,7 +120,6 @@ void LOGICA_RECEP(void){
 void MAIN_INIT(void){
 
 	MPU6500_Init(&hi2c2);
-	MPU6500_CalibrateGyroZ();
 
 	STEPPER_INIT(&htim3);
 

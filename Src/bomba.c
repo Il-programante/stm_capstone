@@ -31,7 +31,7 @@ static volatile state_t b_state = STOP;
 
 static volatile uint32_t wake_tick = 0;
 
-static volatile float duty_cycle = 0.6f;
+static volatile float duty_cycle = 0.75f;
 
 static volatile uint8_t wake_flag = 0;
 

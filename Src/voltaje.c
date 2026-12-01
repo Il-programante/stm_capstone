@@ -9,7 +9,7 @@
 
 // Macros
 #define COEF_VOLTAJE       (3.3f/4095.0f) * 5.62f
-#define MARGEN_SUB_VOLTAJE 11.0f
+#define MARGEN_SUB_VOLTAJE 10.0f
 
 // Handle
 
